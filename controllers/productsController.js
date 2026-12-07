@@ -1,29 +1,31 @@
 const Product = require("../models/productModel");
 
 exports.checkProductId = async () => {
-  // if fails - 404 status code with response body { status: "fail", message: "Invalid products id" }
+  // Missing product: 404 and { status: "fail", message: "Invalid products id" }.
+  // Existing product: call next() and do not send a response.
 };
 
 exports.checkProduct = async () => {
-  // if fails - 400 status code with validation error message in response body 
+  // Missing or empty title: 400 and { status: "fail", message: "Title is required" }.
+  // Valid body: call next() and do not send a response.
 };
 
 exports.getAllProducts = async () => {
-  // 200 status code with array of products in response body 
+  // 200 and a JSON array of products: [{ id, title, price, description }, ...]
 };
 
 exports.getProductById = async () => {
-  // 200 status code with product in response body
+  // 200 and one product: { id, title, price, description }
 };
 
 exports.createProduct = async () => {
-  // 201 status code with created product in response body
+  // 201 and the created product, including id
 };
 
 exports.updateProduct = async () => {
-  // 200 status code with updated product (without id) in response body 
+  // 200 and the updated product without id. Keep id in the database row.
 };
 
 exports.deleteProduct = async () => {
-  // 204 status code
+  // 204 and no body
 };
