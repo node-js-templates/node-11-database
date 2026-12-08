@@ -1,7 +1,7 @@
 {
   "tests": [
     {
-      "name": "RTK Test",
+      "name": "Jest tests",
       "setup": "npm install",
       "run": "CI=true npm test",
       "input": "",

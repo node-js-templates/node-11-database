@@ -54,6 +54,38 @@ describe("Products Router results", () => {
     expect(response.body).toEqual(products[1]);
   });
 
+  it("should return 404 when the product id does not exist", async () => {
+    const response = await request(app).get(`${baseURL}/100`);
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({
+      status: "fail",
+      message: "Invalid products id",
+    });
+  });
+
+  it("should return 400 when title is missing or empty", async () => {
+    const withoutTitle = await request(app).post(baseURL).send({
+      price: 34.44,
+      description: "Product without a title.",
+    });
+    expect(withoutTitle.status).toBe(400);
+    expect(withoutTitle.body).toEqual({
+      status: "fail",
+      message: "Title is required",
+    });
+
+    const emptyTitle = await request(app).post(baseURL).send({
+      title: "",
+      price: 34.44,
+      description: "Product with an empty title.",
+    });
+    expect(emptyTitle.status).toBe(400);
+    expect(emptyTitle.body).toEqual({
+      status: "fail",
+      message: "Title is required",
+    });
+  });
+
   it("should update a product by ID if id and product info are correct", async () => {
     const renewedProduct = {
       title: "Product C",

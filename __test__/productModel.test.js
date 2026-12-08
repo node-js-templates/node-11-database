@@ -23,7 +23,6 @@ describe("Product", () => {
     const savedProducts = await Product.findAll();
 
     expect(savedProducts).toHaveLength(2);
-    expect;
     expect(savedProducts).toEqual(
       expect.arrayContaining([expect.objectContaining(product1)])
     );
@@ -33,21 +32,20 @@ describe("Product", () => {
   });
 
   it("title property is required", async () => {
-    await seq.sync();
-    const product1 = {
+    await seq.sync({ force: true });
+    const productData = {
       price: "29.99",
       description: "This is a description for Product A.",
     };
 
-    try {
-      product = await Product.build(product1, { validate: true });
-      await product.validate();
-      throw Error("title must be required");
-    } catch (error) {
-      console.log(error);
-      expect(error.errors[0].message).toContain("title");
-      return;
-    }
+    const product = Product.build(productData);
+    await expect(product.validate()).rejects.toMatchObject({
+      errors: [
+        expect.objectContaining({
+          message: expect.stringContaining("title"),
+        }),
+      ],
+    });
   });
   it("price property has DECIMAL type", async () => {
     expect(Product.tableAttributes.price.type.constructor.key).toBe("DECIMAL");

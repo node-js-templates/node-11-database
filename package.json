@@ -1,19 +1,22 @@
 {
   "name": "task-10-database",
   "version": "1.0.0",
-  "description": "task-10-database wtih Sequelize",
+  "description": "task-10-database with Sequelize",
   "main": "server.js",
+  "engines": {
+    "node": ">=20.17.0"
+  },
   "scripts": {
-    "test": "jest",
+    "test": "jest --watchAll=false --forceExit",
     "start": "nodemon server"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.18.2",
-    "sequelize": "^6.32.1",
-    "sqlite3": "^5.1.6"
+    "express": "^4.22.3",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1"
   },
   "devDependencies": {
     "jest": "^29.6.1",

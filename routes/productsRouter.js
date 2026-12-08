@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
 
-//Yor code here
+// Your code here. Route order is specified in README.md.
 
 module.exports = router;

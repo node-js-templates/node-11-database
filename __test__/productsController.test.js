@@ -72,11 +72,32 @@ describe("productsController", () => {
     await productsController.checkProduct(req, res, next);
 
     expect(res.status).toHaveBeenCalledTimes(1).toHaveBeenCalledWith(400);
-    expect(res.json).toHaveBeenCalledTimes(1);
+    expect(res.json)
+      .toHaveBeenCalledTimes(1)
+      .toHaveBeenCalledWith({ status: "fail", message: "Title is required" });
     expect(next).toHaveBeenCalledTimes(0);
   });
 
-  it("checkProduct works correctly if prodect is valid", async () => {
+  it("checkProduct rejects an empty title", async () => {
+    const req = mockRequest();
+    const res = mockResponse();
+    const next = jest.fn();
+
+    req.body = {
+      title: "",
+      price: 29.99,
+      description: "This is a description for Product A.",
+    };
+    await productsController.checkProduct(req, res, next);
+
+    expect(res.status).toHaveBeenCalledTimes(1).toHaveBeenCalledWith(400);
+    expect(res.json)
+      .toHaveBeenCalledTimes(1)
+      .toHaveBeenCalledWith({ status: "fail", message: "Title is required" });
+    expect(next).toHaveBeenCalledTimes(0);
+  });
+
+  it("checkProduct works correctly if product is valid", async () => {
     const req = mockRequest();
     const res = mockResponse();
     const next = jest.fn();
@@ -88,7 +109,6 @@ describe("productsController", () => {
     };
     req.body = validProduct;
     await productsController.checkProduct(req, res, next);
-    console.log(process.env.NODE_ENV);
 
     expect(res.status).toHaveBeenCalledTimes(0);
     expect(res.json).toHaveBeenCalledTimes(0);
